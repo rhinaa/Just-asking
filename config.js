@@ -1,0 +1,1 @@
+window.SUPABASE_CONFIG = { url: 'https://kjwifxusyszarzvndgsw.supabase.co', anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtqd2lmeHVzeXN6YXJ6dm5kZ3N3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMDY4MTIsImV4cCI6MjExMTc4MjgxMn0.3hCsjOzVU0cWd4yQK6HKZPaTMhEPLMEHNZP3emz5wvM', table: 'rejection_responses' };

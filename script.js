@@ -11,6 +11,71 @@ const AUTO_ADVANCE_PAGES = {
 };
 
 /* -------------------------------------------------------------------------- */
+/* Supabase persistence                                                       */
+/* -------------------------------------------------------------------------- */
+
+const SUPABASE_PLACEHOLDER_PATTERN =
+  /your[-_\s]?(?:supabase[-_\s]?)?(?:url|anon|key)|paste|placeholder|example|xxxx/i;
+
+/**
+ * Remove a trailing slash and any /rest/v1 suffix from a Supabase URL.
+ * @param {string} rawUrl
+ * @returns {string}
+ */
+function normalizeSupabaseUrl(rawUrl) {
+  return String(rawUrl || '')
+    .trim()
+    .replace(/\/+$/, '')
+    .replace(/\/rest\/v1$/, '');
+}
+
+/**
+ * Save the selected rejection reasons to Supabase when configured.
+ * Fails quietly so a database problem never breaks the page.
+ *
+ * @param {string[]} reasonsArray
+ * @returns {Promise<boolean>} True when Supabase accepted the row.
+ */
+async function saveRejectionToDB(reasonsArray) {
+  const config = window.SUPABASE_CONFIG || {};
+  const anonKey = String(config.anonKey || '').trim();
+  const baseUrl = normalizeSupabaseUrl(config.url);
+  const table = String(config.table || '').trim();
+  const reasons = Array.isArray(reasonsArray) ? reasonsArray : [];
+
+  // Skip cleanly when the project has not been configured yet.
+  if (
+    !anonKey ||
+    SUPABASE_PLACEHOLDER_PATTERN.test(anonKey) ||
+    !baseUrl ||
+    !table ||
+    reasons.length === 0
+  ) {
+    return false;
+  }
+
+  try {
+    const response = await fetch(`${baseUrl}/rest/v1/${encodeURIComponent(table)}`, {
+      method: 'POST',
+      headers: {
+        apikey: anonKey,
+        Authorization: `Bearer ${anonKey}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify({ reasons: reasons.join(', ') }),
+    });
+
+    return response.ok;
+  } catch (error) {
+    // Network and CORS failures are non-fatal for the question flow.
+    return false;
+  }
+}
+
+window.saveRejectionToDB = saveRejectionToDB;
+
+/* -------------------------------------------------------------------------- */
 /* Twemoji rendering                                                          */
 /* -------------------------------------------------------------------------- */
 
@@ -370,6 +435,7 @@ noButton.addEventListener('click', () => {
 const reasonsForm = document.getElementById('reasons-form');
 const reasonsError = document.getElementById('reasons-error');
 const reasonInputs = Array.from(reasonsForm.querySelectorAll('input[name="reason"]'));
+const savedRejectionSignatures = new Set();
 
 reasonsForm.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -387,7 +453,26 @@ reasonsForm.addEventListener('submit', (event) => {
 
   reasonsError.hidden = true;
   rejectionData.reasons = selectedReasons;
+
+  // Navigate first so the database call never delays the sad pause.
   showPage('page-sad-pause');
+
+  const signature = selectedReasons.join('|');
+  if (savedRejectionSignatures.has(signature)) {
+    return;
+  }
+  savedRejectionSignatures.add(signature);
+
+  void saveRejectionToDB(rejectionData.reasons)
+    .then((saved) => {
+      // Allow a later retry if the row never reached the database.
+      if (!saved) {
+        savedRejectionSignatures.delete(signature);
+      }
+    })
+    .catch(() => {
+      savedRejectionSignatures.delete(signature);
+    });
 });
 
 reasonInputs.forEach((input) => {
@@ -601,3 +686,5 @@ copySummaryButton.addEventListener('click', async () => {
     renderEmojis(copySummaryButton);
   }, 2200));
 });
+
+
