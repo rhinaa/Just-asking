@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#9a8fb5">
+  <meta name="description" content="A dramatic little question, with a few difficult choices.">
+  <title>I Have a Question... 💔</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c992ab' d='M16 28S3 19 3 11.5C3 7 6.5 4 10.5 4c2.5 0 4.5 1.3 5.5 3.2C17 5.3 19 4 21.5 4 25.5 4 29 7 29 11.5 29 19 16 28 16 28z'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <main class="app">
+    <div class="card" role="region" aria-live="polite">
+      <div class="pages">
+
+        <section id="page-ask" class="page is-active" data-page="ask" aria-label="The question">
+          <span class="page__emoji" aria-hidden="true">💌</span>
+          <p class="page__eyebrow">I have something to ask you</p>
+          <h1>Will you go out with me? 🥺👉👈</h1>
+          <p class="page__subtitle">I promise it will just be a sweet little moment together.</p>
+          <div class="actions">
+            <button type="button" id="yes-button" class="btn btn--primary">Yes 💕</button>
+            <button type="button" id="no-button" class="btn btn--muted">No 💔</button>
+          </div>
+        </section>
+
+        <section id="page-reasons" class="page" data-page="reasons" aria-label="Reasons" aria-hidden="true">
+          <span class="page__emoji page__emoji--sad" aria-hidden="true">😢</span>
+          <p class="page__eyebrow">I understand... but still</p>
+          <h1>Why? 💔</h1>
+          <p class="page__subtitle">Pick all the reasons that feel true. I can handle it.</p>
+          <form id="reasons-form" class="reasons-form" novalidate>
+            <fieldset class="reason-group">
+              <legend class="sr-only">Choose your reasons</legend>
+              <label class="reason-option">
+                <input type="checkbox" name="reason" value="You are chopped 💀">
+                <span class="reason-option__pill">You are chopped 💀</span>
+              </label>
+              <label class="reason-option">
+                <input type="checkbox" name="reason" value="I don't like you 😒">
+                <span class="reason-option__pill">I don't like you 😒</span>
+              </label>
+              <label class="reason-option">
+                <input type="checkbox" name="reason" value="I'm out of your league 💅">
+                <span class="reason-option__pill">I'm out of your league 💅</span>
+              </label>
+              <label class="reason-option">
+                <input type="checkbox" name="reason" value="No time to waste on you ⏳">
+                <span class="reason-option__pill">No time to waste on you ⏳</span>
+              </label>
+            </fieldset>
+            <p id="reasons-error" class="inline-error" role="alert" aria-live="polite" hidden>
+              Pick at least one reason 😭
+            </p>
+            <button type="submit" class="btn btn--primary btn--wide">Continue 😢</button>
+          </form>
+        </section>
+
+        <section id="page-sad-pause" class="page" data-page="sad-pause" aria-label="A sad pause" aria-hidden="true">
+          <span class="page__emoji page__emoji--breaking" aria-hidden="true">😭💔</span>
+          <p class="page__eyebrow">A heavy little silence</p>
+          <h1>Ouch... that really hurts...</h1>
+          <p class="page__subtitle">Give me one second to collect my feelings.</p>
+          <div class="sad-rain" aria-hidden="true">
+            <span>💧</span>
+            <span>💧</span>
+            <span>💧</span>
+            <span>💧</span>
+            <span>💧</span>
+          </div>
+        </section>
+
+        <section id="page-change" class="page" data-page="change" aria-label="Can things change" aria-hidden="true">
+          <span class="page__emoji" aria-hidden="true">🥺🙏</span>
+          <p class="page__eyebrow">One more little hope</p>
+          <h1>Is there anything I can do to change your mind? 🥺🙏</h1>
+          <p class="page__subtitle">Even the smallest chance would mean a lot to me.</p>
+          <div class="actions">
+            <button type="button" id="change-yes-button" class="btn btn--primary">Yes 🙏</button>
+            <button type="button" id="change-no-button" class="btn btn--muted">No 🙅‍♀️</button>
+          </div>
+        </section>
+
+        <section id="page-no-chance" class="page" data-page="no-chance" aria-label="No chance" aria-hidden="true">
+          <span class="page__emoji page__emoji--sad" aria-hidden="true">😢💔</span>
+          <p class="page__eyebrow">The quiet after the fall</p>
+          <h1>Really? I don't even have a chance... 😢💔</h1>
+          <p class="page__subtitle">Just let me sit with that for a moment.</p>
+        </section>
+
+        <section id="page-talking" class="page" data-page="talking" aria-label="Talking" aria-hidden="true">
+          <span class="page__emoji" aria-hidden="true">💬🥺</span>
+          <p class="page__eyebrow">Maybe not completely hopeless</p>
+          <h1>Do you at least like talking to me? 💬🥺</h1>
+          <p class="page__subtitle">I would miss our little conversations more than you know.</p>
+          <div class="actions">
+            <button type="button" id="talking-yes-button" class="btn btn--primary">Yes 💬</button>
+            <button type="button" id="talking-no-button" class="btn btn--muted">No 🙄</button>
+          </div>
+        </section>
+
+        <section id="page-never-met" class="page" data-page="never-met" aria-label="Never met" aria-hidden="true">
+          <span class="page__emoji" aria-hidden="true">🥺💔</span>
+          <p class="page__eyebrow">The question I was afraid to ask</p>
+          <h1>So do you wish you never met me? 🥺💔</h1>
+          <p class="page__subtitle">Be honest. I can take it... probably.</p>
+          <div class="actions">
+            <button type="button" id="never-met-yes-button" class="btn btn--primary">Yes 😔</button>
+            <button type="button" id="never-met-no-button" class="btn btn--muted">No 🙃</button>
+          </div>
+        </section>
+
+        <section id="page-final" class="page" data-page="final" aria-label="Final message" aria-hidden="true">
+          <div id="final-prompt" class="final-prompt">
+            <span class="page__emoji" aria-hidden="true">🚶‍♂️💔</span>
+            <p class="page__eyebrow">The last thing I'll ask</p>
+            <h1>So I better move out of your life forever... 🚶‍♂️💔</h1>
+            <p class="page__subtitle">Is that really what you want?</p>
+            <div class="actions">
+              <button type="button" id="final-yes-button" class="btn btn--primary">Yeah, that would be great 👋</button>
+              <button type="button" id="final-no-button" class="btn btn--muted">No, I was joking 😅</button>
+            </div>
+          </div>
+
+          <div id="final-reveal" class="final-reveal" hidden>
+            <span class="page__emoji page__emoji--farewell" aria-hidden="true">💔</span>
+            <p class="page__eyebrow">The final goodbye</p>
+            <h1>Goodbye forever... take care of yourself. 🚶‍♂️💔</h1>
+            <p class="page__subtitle">Here is what you chose, one last time.</p>
+            <div class="farewell-card">
+              <p class="farewell-card__label">Your reasons</p>
+              <ul id="final-reasons" class="farewell-card__reasons"></ul>
+              <p class="farewell-card__signoff">I hope you find exactly what you're looking for. 💔</p>
+            </div>
+            <button type="button" id="copy-summary" class="btn btn--primary btn--wide">Copy Summary 📋</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+</body>
+</html>
